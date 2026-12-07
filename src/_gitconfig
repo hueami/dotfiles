@@ -1,0 +1,58 @@
+[user]
+	name = Johannes Merkert
+	email = johannes.merkert@smartsitesolutions.de
+[core]
+	editor = vim
+	autocrlf = input
+[init]
+	defaultBranch = main
+[alias]
+	st = status
+	co = checkout
+  # Updates your repo by rebasing and shows a log of the updated stuff.
+  up = "!f() { \
+		old=$(git rev-parse HEAD) && \
+		git pull --rebase \"$@\" && \
+		git log --pretty=format:'%Cgreen%h %Cblue%s %Cred[%an (%cn)] %Creset- (%ai [%ci])' \"$old..HEAD\"; \
+	}; f"
+   # A nice git log with branches shown as railroads.
+  tree = log \
+    --oneline \
+    --graph \
+    --decorate \
+    --all
+  # Also nice log output.
+  graph = log \
+    --oneline \
+    --graph \
+    --abbrev-commit \
+    --date=relative \
+    --pretty=format:'%Cred%h%Creset-%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'
+  # And a third flavor for log.
+  lg = log \
+    --graph \
+    --abbrev-commit \
+    --date=relative \
+    --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'
+  # Show all commits with the given ticket id.
+  # Example (single ticket id):
+  # $> git ticket 1678
+  # Example (multiple ticket id):
+  # $> git ticket "38750\|39829\|41521"
+  ticket = ! sh -c 'git log \
+    --date=local \
+    --reverse --pretty=format:\"%H%x09%ad%x09%cn%x09%s\" \
+    --regexp-ignore-case \
+    --grep=\"${1}\"' -
+  # Similar to `git ticket` but shows all affected files instead of the commit list.
+  ticket-files = ! sh -c 'git log --pretty=format:\"\" \
+    --regexp-ignore-case \
+    --grep=\"${1}\" --name-only | sort | uniq' -
+  # Add a new alias to global config.
+  alias = "! sh -c '[ $# = 2 ] && \
+    git config --global alias.\"$1\" \"$2\" && \
+    exit 0 || echo \"usage: git alias <new alias> <original command>\" >&2 && \
+    exit 1' -"
+  # Grep grouped by files with lines.
+  # http://travisjeffery.com/b/2012/02/search-a-git-repo-like-a-ninja/
+  g = grep --break --heading --line-number

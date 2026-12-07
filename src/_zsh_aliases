@@ -1,0 +1,7 @@
+alias la='ls -la'
+
+alias du='du -h'
+alias df='df -h'
+alias ..='cd ..'
+
+alias cat="bat --style=grid"

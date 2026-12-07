@@ -1,0 +1,50 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+ZSH_THEME="powerlevel10k/powerlevel10k"
+
+plugins=(git colorize autojump)
+#plugins=(git osx ruby gem node npm nyan phing svn mvn rake sublime brew encode64 urltools)
+
+# dont nerv me!
+set bell-style none
+
+source "${ZSH}"
+
+# Customize to your needs...
+if [ -f "${HOME}/.zsh_aliases" ] ; then
+  source "${HOME}/.zsh_aliases"
+fi
+
+if [ -f "${HOME}/.zsh_exports" ] ; then
+  source "${HOME}/.zsh_exports"
+fi
+
+# Prevents commands with leading space being written to history
+setopt HIST_IGNORE_SPACE
+
+export NVM_DIR="$HOME/.nvm"
+# This loads nvm
+[ -s "/home/linuxbrew/.linuxbrew/opt/nvm/nvm.sh" ] && \. "/home/linuxbrew/.linuxbrew/opt/nvm/nvm.sh"
+# This loads nvm bash_completion
+[ -s "/home/linuxbrew/.linuxbrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/home/linuxbrew/.linuxbrew/opt/nvm/etc/bash_completion.d/nvm"
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+
+# McFly
+eval "$(mcfly init zsh)"
+export MCFLY_RESULTS=50
+export MCFLY_DELETE_WITHOUT_CONFIRM=true
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+

@@ -1,0 +1,63 @@
+# Extend the PATH
+PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin:/sbin:/usr/X11/bin
+
+# If you come from bash you might have to change your $PATH.
+export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
+
+# Path to your Oh My Zsh installation.
+export ZSH="$HOME/.oh-my-zsh"
+
+# GNU core utils
+if [ -d "/opt/local/libexec/gnubin" ] ; then
+  PATH="/opt/local/libexec/gnubin:${PATH}"
+fi
+
+# macport stuff
+if [ -d "/opt/local/bin" ] ; then
+  PATH="/opt/local/bin:${PATH}"
+fi
+
+if [ -d "/opt/local/sbin" ] ; then
+  PATH="/opt/local/sbin:${PATH}"
+fi
+
+if [ -d "/opt/local/share/man" ] ; then
+  export MANPATH="/opt/local/share/man:${MANPATH}"
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "${HOME}/bin" ] ; then
+  PATH="${HOME}/bin:${PATH}"
+fi
+
+if [ -d "$HOME/.rvm/bin" ] ; then
+    PATH="$PATH:$HOME/.rvm/bin" # Add RVM to PATH for scripting
+fi
+
+export PATH
+
+
+# Maven
+#export MAVEN_OPTS="-Xmx1024m"
+export M2="${HOME}/.m2"
+export M2_REPO="${M2}/repository"
+
+# Make nano the default editor
+#export EDITOR="nano"
+
+# Don’t clear the screen after quitting a manual page
+export MANPAGER="less -X"
+
+# Highlight section titles in manual pages
+export LESS_TERMCAP_md="$ORANGE"
+
+# Make less the pager
+#export PAGER=less
+
+# Larger bash history (allow 32³ entries; default is 500)
+#export HISTSIZE=32768
+#export HISTFILESIZE=$HISTSIZE
+#export HISTCONTROL=ignoredups
+
+# Make some commands not show up in history
+#export HISTIGNORE="cd:cd -:pwd;exit:date:* --help"
